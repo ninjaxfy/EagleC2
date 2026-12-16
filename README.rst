@@ -182,8 +182,7 @@ Run *predictSV* on the test Hi-C dataset.
 
     predictSV --mcool FY1199.used_for_SVpredict.mcool --model-path EagleC2-models \
               --scan-resolutions 50000,100000 --refine-resolutions 25000,50000,100000 \
-              --chroms 4 11 22 --balance-type ICE -g hg38 -p 8 \
-              -O FY1199_EagleC2_chr4_chr11_chr22
+              --balance-type ICE -g hg38 -p 8 -O FY1199_EagleC2
 
 Use the help option to see a description of each parameter.
 
@@ -193,11 +192,12 @@ Use the help option to see a description of each parameter.
 
 What happens when you run the above command
 -------------------------------------------
-This command performs SV prediction on ICE-normalized contact matrices for chromosomes
-4, 11, and 22, including their intra- and inter-chromosomal interactions. It scans at
-50 kb and 100 kb, as specified by ``--scan-resolutions``. A stage-1 FCN selects
-candidate loci using ``--candidate-cutoff`` (default 0.25), and the stage-2 ensemble
-classifies them using ``--sv-cutoff`` (default 0.2).
+This command predicts SVs from ICE-normalized contact matrices for all numbered
+chromosomes and chromosome X present in the input file. It scans both intra-
+and inter-chromosomal interactions at 50 kb and 100 kb, as specified by
+``--scan-resolutions``. A stage-1 FCN selects candidate loci using
+``--candidate-cutoff`` (default 0.25), and the stage-2 ensemble classifies them
+using ``--sv-cutoff`` (default 0.2).
 
 After redundant predictions across resolutions are removed, coarser SV calls can be
 progressively refined at finer resolutions using ``--sv-cutoff``. In this example, a
@@ -209,15 +209,15 @@ the ``--cpu`` flag is not set, model inference will run on the GPU.
 
 Output interpretation
 ---------------------
-After approximately 3 minutes (depending on your machine), the predicted SVs are
-written to "FY1199_EagleC2_chr4_chr11_chr22.SV_calls.txt" in your working directory.
-This run reported 4 SVs. View the output with ``cat``.
+This run takes about 20 minutes on an NVIDIA GeForce RTX 4090.
+When the run finishes, *predictSV* writes the predicted SVs to
+``FY1199_EagleC2.SV_calls.txt`` in your working directory. View the results with ``cat``.
 
 .. code-block:: bash
 
-    cat FY1199_EagleC2_chr4_chr11_chr22.SV_calls.txt
+    cat FY1199_EagleC2.SV_calls.txt
 
-Two records from the output are shown below.
+Two example SV calls are shown below.
 
 .. code-block:: text
 
